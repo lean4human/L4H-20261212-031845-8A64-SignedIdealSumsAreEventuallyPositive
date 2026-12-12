@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The threshold itself is included. Shifting a strict threshold upward gives the equivalent eventual assertion when sufficiently large is read strictly.",
+      "clause": "number-fields-and-cutoffs",
+      "conclusion": "Every cutoff satisfying the threshold condition must have a strictly positive signed sum. This is the paper’s assertion for all sufficiently large cutoffs.",
+      "definitions": "The field carries the Mathlib NumberField class for finite extensions of the rationals, and the integral ideals are taken in its ring of integers.",
+      "dependencies": "The quantifiers use Mathlib’s NumberField class and the usual linear order on the real numbers.",
+      "hypotheses": "A cutoff must be at least the real threshold chosen for the given field. The threshold variable lies inside the field quantifier.",
+      "nonvacuity": "Every real threshold has admissible real cutoffs, and the rationals furnish one instance of the quantified class of fields.",
+      "quantifiers": "Lean universally quantifies the number field first, then chooses a real threshold for that field and checks every real cutoff at or above it.",
+      "scope_and_credit": "This is the arbitrary-field opening of Sun’s Hypothesis One dot Two. The two explicit thresholds later in the paragraph are separate assertions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero ideal is excluded from the sum. The unit ideal is included from cutoff one, and equality with any ideal norm is included.",
+      "clause": "integral-ideals-and-absolute-norm",
+      "conclusion": "The quotient cardinality supplies both the quantity used in the inclusive cutoff and the norm term in the sign exponent.",
+      "definitions": "The absolute ideal norm on a nonzero integral ideal is the cardinality of the quotient of the ring of integers by that ideal.",
+      "dependencies": "This interpretation uses the finiteness of the quotient by a nonzero ideal in the ring of integers and the standard absolute ideal norm.",
+      "hypotheses": "The summand is selected exactly for a nonzero integral ideal whose absolute norm, viewed as a real number, is at most the cutoff.",
+      "nonvacuity": "Every nonzero integral ideal has finite positive index, and the unit ideal provides an actual term when the cutoff is at least one.",
+      "quantifiers": "For each fixed field and cutoff the sum ranges over every ideal of the ring of integers subject to the zero-ideal and norm conditions.",
+      "scope_and_credit": "Sun specifies the objects and bound after the display on page eight. The cardinality of the quotient is the usual description of the norm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unit ideal is contained in no positive power of a proper prime ideal, so its count is zero. Primes of multiplicity zero supply no pairs.",
+      "clause": "prime-ideal-multiplicity",
+      "conclusion": "The cardinality of the finite set of pairs equals the total number of prime factors with multiplicity and supplies the factor-count term of the sign.",
+      "definitions": "Unique ideal factorization gives each prime an exponent. A prime of multiplicity e contributes its powers with exponents one through e.",
+      "dependencies": "The correspondence uses unique factorization of nonzero integral ideals in a Dedekind domain and reverse inclusion for divisibility.",
+      "hypotheses": "The prime ideal must be nonzero and its positive power must contain the contributing ideal, which expresses divisibility of integral ideals.",
+      "nonvacuity": "A nonzero prime ideal contributes its first power when counted for that ideal, and unique factorization makes the count finite for each contributing ideal.",
+      "quantifiers": "For each contributing ideal Lean counts pairs consisting of a nonzero prime ideal and a positive integer exponent for a dividing power.",
+      "scope_and_credit": "Sun explicitly requires multiplicity. Counting positive dividing powers gives that definition and includes the unit case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An ideal with norm equal to the cutoff contributes in full. Below one the sum is empty, and at one only the unit ideal contributes, with sign negative.",
+      "clause": "signed-sum-and-strict-positivity",
+      "conclusion": "The integer finite-support sum must exceed zero strictly, so a cutoff with an equal number of both parity types fails the displayed test.",
+      "definitions": "Each selected summand is a power of negative one. Adding or subtracting the multiplicity gives the same parity, since the exponents differ by twice that multiplicity.",
+      "dependencies": "The finite-support sum agrees with the ordinary finite sum by finiteness of the integral ideals of bounded norm. Powers of negative one depend only on parity.",
+      "hypotheses": "Both conditions on a contributing ideal must hold. Every ideal outside the nonzero and norm-bounded family is assigned a zero summand.",
+      "nonvacuity": "An ideal of a positive integer norm contains that integer times the ring of integers. The quotient by this integer multiple is finite, giving finitely many ideals per norm and finite support at each real cutoff.",
+      "quantifiers": "For every real cutoff in the eventual range Lean forms a sum over the ideals and asserts that its integer value is strictly positive.",
+      "scope_and_credit": "The strict sign is the one in Sun’s display. Sun’s Theorem One dot Five gives an asymptotic and a conditional implication for rational-integer sums.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f54c5c6f4093931e5728fcbf024e16e4203649800d8cffed624976d7e06b5dec",
+  "repository": "lean4human/L4H-20261212-031845-8A64-SignedIdealSumsAreEventuallyPositive",
+  "reviewer_operation": "site-review-FUTmu1EdlldezbVt6l5ho0pxFiORvygvEyq0OVZKduI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page eight of Sun’s thirteenth arXiv version gives the complete general conjecture and defines the ideals, their norm bound and their prime factor multiplicities. The frozen statement and definitions cover the arbitrary field, the eventual real cutoffs, the finite signed sum and its strict positivity. The two computations-based fixed-threshold cases in the same paragraph are separate assertions with distinct catalog coordinates. Sun’s theorem proved for rational-integer sums gives an asymptotic and a conditional implication, leaving this general conjecture open in the cited version.",
+  "source_digest": "c1412bfe516449dbe3dc990c4297e4e5aa2043655c260002312b5e143a202791",
+  "target_id": "proposition"
+}

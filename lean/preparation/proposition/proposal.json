@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is it true that for every algebraic number field $K$ there is a real threshold $X_K$ such that the following inequality holds for every real $x\\ge X_K$?",
+      "id": "number-fields-and-cutoffs",
+      "lean_fragment": "∀ (K : Type*) [Field K] [NumberField K],\n      let O := NumberField.RingOfIntegers K\n      let idealNorm : Ideal O → ℕ := fun A => Nat.card (O ⧸ A)\n      -- A prime ideal of multiplicity e contributes the e positive powers dividing A.\n      let primeFactorCount : Ideal O → ℕ := fun A =>\n        Set.ncard {pk : Ideal O × ℕ |\n          pk.1 ≠ ⊥ ∧ Ideal.IsPrime pk.1 ∧ 0 < pk.2 ∧ A ≤ pk.1 ^ pk.2}\n      ∃ X : ℝ, ∀ x : ℝ, X ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\mathcal O_K$ for the ring of integers of $K$. The sum ranges over all nonzero integral ideals $A$ of $\\mathcal O_K$ with absolute ideal norm $N(A)=|\\mathcal O_K/A|\\le x$.",
+      "id": "integral-ideals-and-absolute-norm",
+      "lean_fragment": "let O := NumberField.RingOfIntegers K\n      let idealNorm : Ideal O → ℕ := fun A => Nat.card (O ⧸ A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $A=\\prod_{\\mathfrak p}\\mathfrak p^{e_{\\mathfrak p}}$, then $\\Omega(A)=\\sum_{\\mathfrak p}e_{\\mathfrak p}$, with the sum over nonzero prime ideals. In particular, $\\Omega(\\mathcal O_K)=0$.",
+      "id": "prime-ideal-multiplicity",
+      "lean_fragment": "let primeFactorCount : Ideal O → ℕ := fun A =>\n        Set.ncard {pk : Ideal O × ℕ |\n          pk.1 ≠ ⊥ ∧ Ideal.IsPrime pk.1 ∧ 0 < pk.2 ∧ A ≤ pk.1 ^ pk.2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nS_K(x)=\\sum_{\\substack{A\\ne (0)\\\\N(A)\\le x}}(-1)^{N(A)-\\Omega(A)}>0.\n$$",
+      "id": "signed-sum-and-strict-positivity",
+      "lean_fragment": "0 < (∑ᶠ A : Ideal O,\n          if A ≠ ⊥ ∧ (idealNorm A : ℝ) ≤ x then\n            -- Adding or subtracting the multiplicity gives the same parity.\n            (-1 : ℤ) ^ (idealNorm A + primeFactorCount A)\n          else 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-52845e9385f19d5209615feacddad668f3100017",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement records eventual strict positivity separately for each number field. It defines the absolute norm by the quotient cardinality and counts multiplicities through the prime ideal powers that divide an ideal.",
+      "credit": "Zhi-Wei Sun proposed the extended hypothesis in On a Pair of Zeta Functions. In the cited version he also gives two explicit imaginary quadratic cases based on computations.",
+      "motivation": "Sun extended his parity question for the positive integers to algebraic number fields, looking for an eventual majority of ideals whose absolute norm and total prime factor count have the same parity.",
+      "statement": "Is it true that for every algebraic number field $K$ there is a real threshold $X_K$ such that the following inequality holds for every real $x\\ge X_K$?\n\n$$\nS_K(x)=\\sum_{\\substack{A\\ne (0)\\\\N(A)\\le x}}(-1)^{N(A)-\\Omega(A)}>0.\n$$",
+      "title": "Sun’s extended hypothesis on eventual positivity of signed ideal sums"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每个数域分别要求整理想交错和最终严格为正。它以商环的基数定义绝对范数，并通过整除该理想的非零素理想的正整数次幂计算因子重数。",
+      "credit": "孙智伟在《一对泽塔函数》中提出扩展假设。所引版本还基于计算给出两个虚二次数域的具体阈值断言。",
+      "motivation": "孙智伟把正整数上的奇偶性问题推广到代数数域，询问从某个截点起，范数与素理想因子总数同奇偶的非零整理想是否在每个截点都占严格多数。",
+      "statement": "是否对每个代数数域 $K$，都存在实数阈值 $X_K$，使下列不等式对每个实数 $x\\ge X_K$ 成立？\n\n$$\nS_K(x)=\\sum_{\\substack{A\\ne (0)\\\\N(A)\\le x}}(-1)^{N(A)-\\Omega(A)}>0.\n$$",
+      "title": "孙智伟关于数域整理想交错和最终严格为正的扩展假设"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031845-8A64-SignedIdealSumsAreEventuallyPositive",
+  "review_scope": {
+    "boundary_cases": "The zero ideal is excluded and the norm bound includes equality. The unit ideal has norm one and no prime factors, so it contributes negative one at every cutoff of at least one. Below one the sum is empty.",
+    "correspondence": {
+      "conclusion": "At every admissible cutoff the signed sum is strictly greater than zero. The threshold may depend on the field and the norm bound includes equality.",
+      "correspondence": "Lean takes the cardinality of the quotient by each ideal and counts the positive powers of nonzero primes that contain it. Adding or subtracting the multiplicity gives the same exponent parity. The finite-support sum therefore has the displayed sign and strict comparison with zero.",
+      "definitions": "The norm is the cardinality of the quotient of the ring of integers by the ideal. The number of prime factors counts every occurrence of a nonzero prime ideal in the factorization. The sign is positive exactly when the norm and the total factor count have the same parity.",
+      "hypotheses": "The field is an arbitrary algebraic number field. The real cutoff lies at or above a real threshold chosen for that field. The sum ranges over nonzero integral ideals whose absolute norm is at most the cutoff.",
+      "reviewer": "site-review-FUTmu1EdlldezbVt6l5ho0pxFiORvygvEyq0OVZKduI",
+      "scope": "The target is the general assertion at the start of Hypothesis One dot Two. Sun goes on to give separate fixed cutoffs for the Gaussian field and for the field obtained by adjoining a square root of negative two. The two fixed cutoffs carry distinct proof obligations.",
+      "source_statement": "In Hypothesis One dot Two on page eight of the thirteenth arXiv version of On a Pair of Zeta Functions, Zhi-Wei Sun conjectures that each algebraic number field has an eventually strictly positive signed sum over its nonzero integral ideals."
+    },
+    "dependencies": "Mathlib supplies number fields, rings of integers, ideals, set cardinality and finite-support sums. The correspondence uses finite-index quotients and unique prime ideal factorization in the ring of integers.",
+    "domains": "The sum is over ideals of the full ring of integers of an arbitrary algebraic number field. Both cutoffs and thresholds are real. The summands and their finite sum are integers.",
+    "nonvacuity": "For any real threshold there are real cutoffs above it. The rational number field is one instance, and the unit ideal meets the summation condition at every cutoff of at least one. Each fixed cutoff has finite support.",
+    "preparer": "site-publication-52845e9385f19d5209615feacddad668f3100017",
+    "reviewer": "site-review-FUTmu1EdlldezbVt6l5ho0pxFiORvygvEyq0OVZKduI",
+    "source_sha256": "c1412bfe516449dbe3dc990c4297e4e5aa2043655c260002312b5e143a202791",
+    "target_digest": "1445768544acc5f0d68e93a238747f912c93275804a1dc22c0e5e404221174be"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page eight of the author’s thirteenth version, Hypothesis One dot Two, titled Extended Hypothesis.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed the conjecture for arbitrary number fields and reported computations motivating two imaginary quadratic cases. The cited version leaves the general assertion without proof.",
+    "revision": "52845e9385f19d5209615feacddad668f3100017",
+    "sha256": "c1412bfe516449dbe3dc990c4297e4e5aa2043655c260002312b5e143a202791"
+  },
+  "source_digest": "c1412bfe516449dbe3dc990c4297e4e5aa2043655c260002312b5e143a202791",
+  "sources": {
+    "README.md": {
+      "sha256": "c1412bfe516449dbe3dc990c4297e4e5aa2043655c260002312b5e143a202791"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Sun's extended hypothesis on signed sums of integral ideals. -/\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (K : Type*) [Field K] [NumberField K],\n      let O := NumberField.RingOfIntegers K\n      let idealNorm : Ideal O → ℕ := fun A => Nat.card (O ⧸ A)\n      -- A prime ideal of multiplicity e contributes the e positive powers dividing A.\n      let primeFactorCount : Ideal O → ℕ := fun A =>\n        Set.ncard {pk : Ideal O × ℕ |\n          pk.1 ≠ ⊥ ∧ Ideal.IsPrime pk.1 ∧ 0 < pk.2 ∧ A ≤ pk.1 ^ pk.2}\n      ∃ X : ℝ, ∀ x : ℝ, X ≤ x →\n        0 < (∑ᶠ A : Ideal O,\n          if A ≠ ⊥ ∧ (idealNorm A : ℝ) ≤ x then\n            -- Adding or subtracting the multiplicity gives the same parity.\n            (-1 : ℤ) ^ (idealNorm A + primeFactorCount A)\n          else 0)\n",
+    "state": "preparing",
+    "target_digest": "1445768544acc5f0d68e93a238747f912c93275804a1dc22c0e5e404221174be"
+  },
+  "target_id": "proposition"
+}

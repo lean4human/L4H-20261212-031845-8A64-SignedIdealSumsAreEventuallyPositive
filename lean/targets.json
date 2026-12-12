@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-031845-8A64-SignedIdealSumsAreEventuallyPositive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every algebraic number field $K$ there is a real threshold $X_K$ such that the following inequality holds for every real $x\\ge X_K$?\n\n$$\nS_K(x)=\\sum_{\\substack{A\\ne (0)\\\\N(A)\\le x}}(-1)^{N(A)-\\Omega(A)}>0.\n$$",
+          "title": "Sun’s extended hypothesis on eventual positivity of signed ideal sums",
+          "value": "This asks whether the parity of the ideal norm agrees with the parity of the number of prime ideal factors more often than it disagrees, at every sufficiently large cutoff in each number field."
+        },
+        "zh": {
+          "statement": "是否对每个代数数域 $K$，都存在实数阈值 $X_K$，使下列不等式对每个实数 $x\\ge X_K$ 成立？\n\n$$\nS_K(x)=\\sum_{\\substack{A\\ne (0)\\\\N(A)\\le x}}(-1)^{N(A)-\\Omega(A)}>0.\n$$",
+          "title": "孙智伟关于数域整理想交错和最终严格为正的扩展假设",
+          "value": "本题问每个数域中，从某个阈值起，在范数不超过任意截点的非零整理想中，范数与素理想因子总数同奇偶的理想是否始终严格多于奇偶相异的理想。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page eight of the author’s thirteenth version, Hypothesis One dot Two, titled Extended Hypothesis.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed the conjecture for arbitrary number fields and reported computations motivating two imaginary quadratic cases. The cited version leaves the general assertion without proof.",
+        "revision": "52845e9385f19d5209615feacddad668f3100017",
+        "sha256": "c1412bfe516449dbe3dc990c4297e4e5aa2043655c260002312b5e143a202791"
+      },
+      "state": "preparing",
+      "target_digest": "1445768544acc5f0d68e93a238747f912c93275804a1dc22c0e5e404221174be"
+    }
+  }
 }
